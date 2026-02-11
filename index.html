@@ -210,7 +210,6 @@
 </head>
 <body>
 
-    <!-- Pantalla de inicio -->
     <div class="start-screen" id="startScreen">
         <div class="start-title">Para Ti Andrea 😊❤️</div>
         <div class="start-subtitle">Un Corazón Especial...</div>
@@ -228,18 +227,15 @@
     <canvas id="canvas"></canvas>
 
     <script>
-        // Función para iniciar la experiencia
         function startExperience() {
             const audio = document.getElementById('backgroundMusic');
             const startScreen = document.getElementById('startScreen');
             
-            // Reproducir música
+            // reproducir musiquita😁
             audio.play();
             
-            // Ocultar pantalla de inicio
             startScreen.classList.add('hidden');
             
-            // Remover pantalla después de la animación
             setTimeout(() => {
                 startScreen.style.display = 'none';
             }, 1000);
@@ -254,7 +250,6 @@
         let particles = [];
         const particleCount = 300;
 
-        // Función para crear forma de corazón
         function heartShape(t) {
             return {
                 x: 16 * Math.pow(Math.sin(t), 3),
@@ -284,7 +279,6 @@
                 this.speedY = 0;
                 this.opacity = 0;
                 
-                // Colores rojos variados
                 const reds = [
                     'rgba(255, 8, 68, ',
                     'rgba(255, 0, 0, ',
@@ -319,7 +313,6 @@
                 this.x += this.speedX;
                 this.y += this.speedY;
 
-                // Efecto de brillo pulsante
                 this.size = Math.abs(Math.sin(Date.now() * 0.001 + this.x)) * 2 + 1;
             }
 
@@ -332,7 +325,6 @@
                 ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Efecto de brillo adicional
                 if (this.opacity > 0.7) {
                     ctx.fillStyle = this.color + (this.opacity * 0.3) + ')';
                     ctx.beginPath();
@@ -342,12 +334,10 @@
             }
         }
 
-        // Crear partículas
         for (let i = 0; i < particleCount; i++) {
             particles.push(new Particle());
         }
 
-        // Animar
         function animate() {
             ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -362,14 +352,12 @@
 
         animate();
 
-        // Redimensionar canvas
         window.addEventListener('resize', () => {
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
             particles.forEach(p => p.reset());
         });
 
-        // Crear partículas adicionales al hacer click
         canvas.addEventListener('click', (e) => {
             for (let i = 0; i < 10; i++) {
                 const particle = new Particle();
@@ -378,7 +366,6 @@
                 particles.push(particle);
             }
 
-            // Limitar el número de partículas
             if (particles.length > particleCount + 50) {
                 particles = particles.slice(particles.length - particleCount - 50);
             }
